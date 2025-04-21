@@ -1,6 +1,9 @@
 import { useState } from "react"
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import './styles/global.css';
+
+
 
 
 import { BsUpload } from "react-icons/bs";
@@ -10,6 +13,12 @@ import {DNA} from 'react-loader-spinner';
 
 import useHover from "./hooks/useHover";
 
+const Card = ({ title, children }) => (
+  <div className="card p-8 max-w-2xl mx-auto my-8 text-center">
+    <h2 className="text-2xl font-semibold mb-4 text-gray-700">{title}</h2>
+    {children}
+  </div>
+);
 
 const App = () => {
 
@@ -115,13 +124,18 @@ const App = () => {
 	return (
 		<div>
 			{!loading ? 
-			<div className="min-h-screen min-w-full flex flex-col gap-3 items-center justify-center p-4 bg-[#EBEEF5]">
+			<div className="h-full w-full flex flex-col items-center justify-center min-h-screen text-white">
+			<header className="w-full fixed top-0 py-4 bg-gray-800 text-center text-4xl font-bold text-white shadow-md z-10">
+				Deepfake Detection
+			</header>
 
-				<div className="text-2xl sm:text-4xl text-center absolute top-10 inset-x-0">Deepfake Detection</div>
+
+				<div className="text-2xl sm:text-4xl text-center absolute top-10 inset-x-0"></div>
+				
 
 				{!videoUrl && !imageUrl ? <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
 					<div className="size-52">
-						<label ref={hoverRef} className="flex flex-col-reverse items-center justify-center gap-3 size-52 rounded-xl p-3 border-2 border-black/70 border-dashed cursor-pointer hover:scale-105 duration-150">
+						<label ref={hoverRef} className="flex flex-col-reverse items-center justify-center gap-3 bg-purple-400 size-52 rounded-xl p-3 border-2 border-black/70 border-dashed cursor-pointer hover:scale-105 duration-150">
 							<div className="text-center text-3xl">Upload Video</div>
 							<div>
 								{!isHover ? <CiVideoOn size={70}/> : <BsUpload size={70}/>}
@@ -131,7 +145,7 @@ const App = () => {
 					</div>
 
 					<div className="size-52">
-						<label ref={hoverRef2} className="flex flex-col-reverse items-center justify-center gap-3 size-52 rounded-xl p-3 border-2 border-black/70 border-dashed cursor-pointer hover:scale-105 duration-150">
+						<label ref={hoverRef2} className="flex flex-col-reverse items-center justify-center gap-3 bg-purple-400 size-52 rounded-xl p-3 border-2 border-black/70 border-dashed cursor-pointer hover:scale-105 duration-150">
 							<div className="text-center text-3xl">Upload Image</div>
 							<div>
 								{!isHover2 ? <CiImageOn size={70}/> : <BsUpload size={70}/>}
